@@ -1,0 +1,21 @@
+line-length = 88
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "CPY001",  # brak notki o prawach autorskich - zbędne w projekcie szkolnym
+    "T201",    # print jest dozwolony w skryptach demonstracyjnych / CLI
+    "COM812",  # koliduje z formatterem ruff
+    "D203",    # konflikt z D211
+    "D213",    # konflikt z D212
+]
+
+[lint.per-file-ignores]
+"tests/**" = [
+    "S101",    # assert jest podstawą pytest
+    "PLR2004", # "magiczne" liczby w asercjach są czytelne
+    "ANN",     # adnotacje typów w testach są zbędne
+    "D",       # docstringi w testach są zbędne
+    "PT011",   # zbyt ogólne pytest.raises
+    "PT012",
+]
